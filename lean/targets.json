@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-043207-FFF9-BoundedDivisorCountNearTheSquareRoot",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "0f736b37ae5c4061ba4b92a7d6d50d787ee64c8a18f9cb00b69727c61b46316c",
+      "source": {
+        "revision": "2c13b85409c4087134cdb5c25931361fae9352bb",
+        "path": "README.md",
+        "sha256": "afce3f9074dfde91a407d223b1f1ca7ca3255f8ae988d9ed5bc474f774e2041f",
+        "authors": [
+          "Imre Ruzsa"
+        ],
+        "locator": "Section 4, printed page 358 (PDF page 6), the paragraph attributing the divisor-count question to Imre Ruzsa, immediately before the two numbered questions.",
+        "prior_credit": "Paul Erdős recalled the question as Imre Ruzsa's in the 1997 paper with Moshe Rosenfeld. Erdős and Rosenfeld established a bound for each fixed multiple of the fourth-root scale. The Formal Conjectures authors supplied the benchmark formulation of the question."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each $\\varepsilon>0$, do there exist natural numbers $K$ and $N$, both allowed to depend on $\\varepsilon$, such that for every $n\\ge N$, at most $K$ positive divisors of $n$ lie in the following open interval?\n\n$$\\bigl(\\sqrt n,\\ \\sqrt n+n^{1/2-\\varepsilon}\\bigr)$$",
+          "title": "Divisors near the square root in Erdős Problem 886",
+          "value": "The formal statement makes the dependence of the divisor bound and the threshold on the exponent explicit. It specifies the claimed behavior in intervals wider than the fourth-root scale as well as at that scale."
+        },
+        "zh": {
+          "statement": "对每个 $\\varepsilon>0$，是否存在只依赖于 $\\varepsilon$ 的自然数 $K$ 和 $N$，使得每个 $n\\ge N$ 在下列开区间内至多有 $K$ 个正因子？\n\n$$\\bigl(\\sqrt n,\\ \\sqrt n+n^{1/2-\\varepsilon}\\bigr)$$",
+          "title": "Erdős 第 886 题 · 平方根附近的因子数",
+          "value": "形式化明确了因子数上界和起始阈值对指数参数的依赖，也固定了四次方根尺度及更宽区间内待判定的有界性。"
+        }
+      }
+    }
+  }
 }
