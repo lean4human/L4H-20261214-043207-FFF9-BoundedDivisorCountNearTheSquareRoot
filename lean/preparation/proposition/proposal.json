@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each $\\varepsilon>0$, do there exist natural numbers $K$ and $N$, both allowed to depend on $\\varepsilon$, such that for every $n\\ge N$, at most $K$ positive divisors of $n$ lie in the following open interval?\n\n$$\\bigl(\\sqrt n,\\ \\sqrt n+n^{1/2-\\varepsilon}\\bigr)$$",
+      "id": "en-statement",
+      "lean_fragment": "∀ (ε : ℝ), 0 < ε →\n  ∃ K N : ℕ, ∀ n : ℕ, N ≤ n →\n    ((Nat.divisors n).filter (fun d : ℕ =>\n      (n : ℝ) ^ (1 / 2 : ℝ) < (d : ℝ) ∧\n      (d : ℝ) < (n : ℝ) ^ (1 / 2 : ℝ) + (n : ℝ) ^ (1 / 2 - ε : ℝ))).card ≤ K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个 $\\varepsilon>0$，是否存在只依赖于 $\\varepsilon$ 的自然数 $K$ 和 $N$，使得每个 $n\\ge N$ 在下列开区间内至多有 $K$ 个正因子？\n\n$$\\bigl(\\sqrt n,\\ \\sqrt n+n^{1/2-\\varepsilon}\\bigr)$$",
+      "id": "zh-statement",
+      "lean_fragment": "∀ (ε : ℝ), 0 < ε →\n  ∃ K N : ℕ, ∀ n : ℕ, N ≤ n →\n    ((Nat.divisors n).filter (fun d : ℕ =>\n      (n : ℝ) ^ (1 / 2 : ℝ) < (d : ℝ) ∧\n      (d : ℝ) < (n : ℝ) ^ (1 / 2 : ℝ) + (n : ℝ) ^ (1 / 2 - ε : ℝ))).card ≤ K",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameter $\\varepsilon$ is real, and $n$ is a positive integer. Count positive integers $d$ satisfying $d\\mid n$.",
+      "id": "en-assumptions",
+      "lean_fragment": "∀ (ε : ℝ), 0 < ε →\n  ∃ K N : ℕ, ∀ n : ℕ, N ≤ n →\n    ((Nat.divisors n).filter (fun d : ℕ =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "参数 $\\varepsilon$ 为实数，$n$ 为正整数。只计满足 $d\\mid n$ 的正整数 $d$。",
+      "id": "zh-assumptions",
+      "lean_fragment": "∀ (ε : ℝ), 0 < ε →\n  ∃ K N : ℕ, ∀ n : ℕ, N ≤ n →\n    ((Nat.divisors n).filter (fun d : ℕ =>",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-19b0ef652925642f1f97015854fda8159996de04",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the full Ruzsa question as one proposition. For each positive real parameter, the bound and the threshold may depend on that parameter. The count includes distinct positive divisors strictly inside the interval.",
+      "credit": "Paul Erdős recalled Imre Ruzsa’s question in his 1997 paper with Moshe Rosenfeld. Erdős and Rosenfeld proved an upper bound for each fixed multiple of the fourth-root scale. The Formal Conjectures authors supplied a benchmark statement. Linmiao Xu formalized the related bounds and the reduction to the remaining range of exponents.",
+      "motivation": "A short interval just above the square root picks out the larger members of unusually close factor pairs. Ruzsa asked whether their number is eventually bounded for each fixed positive exponent parameter.",
+      "statement": "For each $\\varepsilon>0$, do there exist natural numbers $K$ and $N$, both allowed to depend on $\\varepsilon$, such that for every $n\\ge N$, at most $K$ positive divisors of $n$ lie in the following open interval?\n\n$$\\bigl(\\sqrt n,\\ \\sqrt n+n^{1/2-\\varepsilon}\\bigr)$$",
+      "title": "Divisors near the square root in Erdős Problem 886"
+    },
+    "zh": {
+      "contribution": "本站目标把 Ruzsa 的完整原问写成一个命题。每个正实数参数可以有自己的计数上界和起始阈值，计数只包含严格位于两端之间的不同正因子。",
+      "credit": "Paul Erdős 在 1997 年与 Moshe Rosenfeld 合著的论文中转述了 Imre Ruzsa 的提问。Erdős 与 Rosenfeld 证明了每个固定四次方根倍数下的因子数上界。Formal Conjectures 作者提供基准陈述。Linmiao Xu 形式化了相关界及对其余指数范围的归约。",
+      "motivation": "平方根右侧的短区间挑出非常接近的因子对中的较大因子。Ruzsa 问固定任意正指数参数后，充分大的整数在这个区间内的因子数是否有统一上界。",
+      "statement": "对每个 $\\varepsilon>0$，是否存在只依赖于 $\\varepsilon$ 的自然数 $K$ 和 $N$，使得每个 $n\\ge N$ 在下列开区间内至多有 $K$ 个正因子？\n\n$$\\bigl(\\sqrt n,\\ \\sqrt n+n^{1/2-\\varepsilon}\\bigr)$$",
+      "title": "Erdős 第 886 题 · 平方根附近的因子数"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-043207-FFF9-BoundedDivisorCountNearTheSquareRoot",
+  "review_scope": {
+    "boundary_cases": "ε=0 被假设排除。两端为严格比较，计数上界与起始阈值允许取等。原文端点是否计入至多造成每个 n 的常数二差异。",
+    "correspondence": {
+      "conclusion": "断言每个正实数 ε 都容许一个足够大的起始阈值及统一的自然数上界。其否定要求一个固定 ε 在任意尾段出现超过任意给定上界的实际计数。",
+      "correspondence": "印本参数 η 取为 2ε 时，印本宽度是 n 的二分之一减 ε 次幂。E886 索引给出开区间与依赖参数的有界性。固定 Formal Conjectures 的尺度系数置一并展开自然数 atTop 后得到冻结目标。",
+      "definitions": "自然数因子集经两个严格实数比较筛选，对剩余因子取基数。实数的二分之一次幂和根号表示相同的正平方根。",
+      "hypotheses": "ε 为任意正实数，n 为任意充分大的正整数。目标写成自然数尾段 N≤n，必要时把 N 提到至少一。K 与 N 选在 n 之前。",
+      "reviewer": "site-review-3huA7-696lPMkVuZS9XwNNKt0IPqdpZYfabkxDRoJUM",
+      "scope": "审核对象是 Ruzsa 的 E886，全体正参数均进入命题。期刊的四次方根尺度上界和四因子构造只解决相应范围。相邻 E887 的绝对常数及阶乘因子差各是独立问题。",
+      "source_statement": "期刊印本为 Acta Arithmetica 79 卷第 4 期（1997 年），第 358 页第 4 节，在两个编号问题前转述 Imre Ruzsa 的平方根附近因子数有界性问题。"
+    },
+    "dependencies": "Mathlib 提供 Nat.divisors、有限集计数和实数幂。引用的固定外部陈述用于数学对照。外部特例和条件归约不作为冻结命题的假设。",
+    "domains": "ε 和端点比较在实数中，K、N、n 与 d 在自然数中。尾段阈值可以确保 n 为正，Nat.divisors 在正整数输入上已经排除零因子。",
+    "nonvacuity": "任何阈值后都有正整数。取 ε 为四分之一时，任意大的相邻正整数乘积都有位于开区间内的较大因子。",
+    "preparer": "site-publication-19b0ef652925642f1f97015854fda8159996de04",
+    "reviewer": "site-review-3huA7-696lPMkVuZS9XwNNKt0IPqdpZYfabkxDRoJUM",
+    "source_sha256": "7a60e041ca7566f6603150f18e849959d8eb072c8c1e3c93dd83e356d0043865",
+    "target_digest": "0f736b37ae5c4061ba4b92a7d6d50d787ee64c8a18f9cb00b69727c61b46316c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Imre Ruzsa"
+    ],
+    "locator": "Section 4, printed page 358 (PDF page 6), the paragraph attributing the divisor-count question to Imre Ruzsa, immediately before the two numbered questions.",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős recalled the question as Imre Ruzsa's in the 1997 paper with Moshe Rosenfeld. Erdős and Rosenfeld established a bound for each fixed multiple of the fourth-root scale. The Formal Conjectures authors supplied the benchmark formulation of the question.",
+    "revision": "19b0ef652925642f1f97015854fda8159996de04",
+    "sha256": "7a60e041ca7566f6603150f18e849959d8eb072c8c1e3c93dd83e356d0043865"
+  },
+  "source_digest": "7a60e041ca7566f6603150f18e849959d8eb072c8c1e3c93dd83e356d0043865",
+  "sources": {
+    "README.md": {
+      "sha256": "7a60e041ca7566f6603150f18e849959d8eb072c8c1e3c93dd83e356d0043865"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∀ (ε : ℝ), 0 < ε →\n  ∃ K N : ℕ, ∀ n : ℕ, N ≤ n →\n    ((Nat.divisors n).filter (fun d : ℕ =>\n      (n : ℝ) ^ (1 / 2 : ℝ) < (d : ℝ) ∧\n      (d : ℝ) < (n : ℝ) ^ (1 / 2 : ℝ) + (n : ℝ) ^ (1 / 2 - ε : ℝ))).card ≤ K\n)\n",
+    "state": "preparing",
+    "target_digest": "0f736b37ae5c4061ba4b92a7d6d50d787ee64c8a18f9cb00b69727c61b46316c"
+  },
+  "target_id": "proposition"
+}
