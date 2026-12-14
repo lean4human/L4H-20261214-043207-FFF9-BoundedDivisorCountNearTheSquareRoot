@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "0f736b37ae5c4061ba4b92a7d6d50d787ee64c8a18f9cb00b69727c61b46316c",
       "source": {
-        "revision": "2c13b85409c4087134cdb5c25931361fae9352bb",
+        "revision": "19b0ef652925642f1f97015854fda8159996de04",
         "path": "README.md",
-        "sha256": "afce3f9074dfde91a407d223b1f1ca7ca3255f8ae988d9ed5bc474f774e2041f",
+        "sha256": "7a60e041ca7566f6603150f18e849959d8eb072c8c1e3c93dd83e356d0043865",
         "authors": [
           "Imre Ruzsa"
         ],
