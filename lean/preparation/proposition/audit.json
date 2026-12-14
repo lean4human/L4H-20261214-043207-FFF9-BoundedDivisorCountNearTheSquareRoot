@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "两端均为严格不等式，平方数的平方根因子在左端被排除，上端恰好相等的因子也被排除。印本的 between 即使采用含端点口径，每个 n 也至多多计两个因子，有界性等价。",
+      "clause": "en-statement",
+      "conclusion": "英文 at most K 对应 card ≤ K，包含等于 K。证明该计数对所有足够大的 n 成立便给肯定答案。否证须找到一个固定正 ε，使计数在每个尾段都无界。",
+      "definitions": "Nat.divisors n 提供正整数因子，filter 取满足两条严格实数不等式的子集，card 给出不同因子的个数。实数半次幂对应平方根。",
+      "dependencies": "冻结目标仅导入 Mathlib，以自然数因子有限集、实数幂、序关系和有限集基数定义问句。固定 Formal Conjectures 通过尺度系数取一和自然数 atTop 的阈值定义对照。",
+      "hypotheses": "0 < ε 排除零和负参数，N ≤ n 表示进入尾段。对正整数题面可把任一可用阈值替换为 max(N,1)，从而处理 Lean 中 n 的自然数域。",
+      "nonvacuity": "对任意 N 都有正整数 n≥N，所以选阈值仍须控制无穷多个输入。取 ε=1/4、n=6、d=3 可直接验证筛选集有成员。",
+      "quantifiers": "先遍历每个正实数 ε，再选自然数上界 K 和阈值 N，随后同一对 K、N 约束每个达到阈值的 n。对应索引中对固定 ε 的最终有界性。",
+      "scope_and_credit": "印本第 358 页由 Erdős 转述 Ruzsa 的这一问。Erdős 和 Rosenfeld 在第 356 页的四次方根尺度估计只直接覆盖 ε 至少为四分之一的参数。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "在 ε=1/4 时宽度是 n 的四次方根，在 ε=1/2 时正整数 n 的区间宽度为一。相等端点不计，阈值检验包含 n=N。",
+      "clause": "zh-statement",
+      "conclusion": "中文「至多」对应自然数基数的弱不等式。否定的逻辑顺序是存在一个 ε>0，对任意 K、N，存在 n≥N 且筛选所得因子数大于 K。",
+      "definitions": "「平方根附近」由两个严格比较实现。n 和 d 在比较前转入实数，第二个实数幂整体以二分之一减 ε 为指数，因子数量仍为自然数。",
+      "dependencies": "把印本参数记作 η，再取 ε=η/2。正实数参数域经该换元双向对应，正底数的实幂律给出印本宽度与冻结式完全相同。",
+      "hypotheses": "题面允许任意正实数 ε 与达到阈值的正整数 n。对 n 的条件既没有限制 n 为平方数，也没有限制属于指定分解族或素数幂。",
+      "nonvacuity": "任给阈值都可取 n=t(t+1) 充分大。对 ε=1/4，正因子 t+1 比平方根大且相差小于一，故在开区间中。",
+      "quantifiers": "中文的「只依赖于 ε」落实为给定 ε 后存在 K、N，之后才全称量化 n。有限集筛选中的 d 随 n 取值，不参与选择统一上界。",
+      "scope_and_credit": "中文题面承载 E886 的所有正参数。同页编号问题 1 是 E887，其绝对上界先于尺度系数选定。编号问题 2 另问阶乘最小因子差的渐近。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "自然数域与题面正整数域的差别只有零。把阈值抬到至少一后，零不进入尾段，也不必解释零为底的负指数。",
+      "clause": "en-assumptions",
+      "conclusion": "假设条款确定 card 对不同的正因子逐一计数。对位于平方根上方的因子 d，其互补因子 n/d 位于平方根下方，因而被左端条件排除。",
+      "definitions": "当 n≥1，Nat.divisors n 的成员恰为整除 n 的正自然数，零不整除正整数。英文 d divides n 的方向与之完全一致。",
+      "dependencies": "Mathlib 的 Nat.divisors 表达自然数整除关系，所有涉及开区间的比较都用自然数到实数的强制转换。基数比较仍在自然数上。",
+      "hypotheses": "英文把 n 限定为正整数。若 Lean 上界成立则限制到正整数。若题面的正整数上界成立，提高阈值至至少一就得到 Lean 的整个尾段。",
+      "nonvacuity": "正整数条件允许每个阈值以上的输入。n=6 时 3 是正因子而 4 不是，说明整除条件实际筛除可候选的整数。",
+      "quantifiers": "ε 的实数类型在最外层。对每个尾段整数 n，筛选函数只在该 n 的有限因子集中逐个判断 d。",
+      "scope_and_credit": "英文定义把原问的因子显式限定为正整数。印本分解语境和固定 E886 基准都使用这一计数对象，未增加互素或分解形状条件。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "取 n=1 时唯一正因子是 1，恰处于开区间左端，计数为零。n=0 作为自然数的边界可以通过提高起始阈值排除。",
+      "clause": "zh-assumptions",
+      "conclusion": "限制为正因子后，筛选集的基数就是中文所问的个数。每个满足整除与开区间条件的 d 对该基数贡献一。",
+      "definitions": "中文 d∣n 表示 n 是 d 的整数倍。对于正 n，Nat.divisors n 枚举满足该关系的正整数而不重复计数。",
+      "dependencies": "自然数因子、序和有限集来自 Mathlib。平方根和宽度用实数幂统一表示，避免自然数除法截断半指数。",
+      "hypotheses": "实数 ε 仍须满足题面的严格正性。自然数目标对正 n 的数学要求与中文一致，阈值可取至少一而保留同一个 K。",
+      "nonvacuity": "正整数条件保留任意大的 n。ε=1/4 时相邻整数乘积有满足区间条件的正因子，因此结论涉及真正的计数上界。",
+      "quantifiers": "ε 的实数域先于两个自然数见证，n 的量词跨所选阈值的整个尾段。d 的范围由每个 n 各自的因子集给出。",
+      "scope_and_credit": "译文的定义和假设与英文一致，按 Ruzsa 的因子计数原问登记。两条印本编号问题的尺度条件和最小因子差定义各有自己的用途。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7e5a231d1f23b0bc585b0349af9213890e00de66defec08d9aed674b63dafac1",
+  "repository": "lean4human/L4H-20261214-043207-FFF9-BoundedDivisorCountNearTheSquareRoot",
+  "reviewer_operation": "site-review-3huA7-696lPMkVuZS9XwNNKt0IPqdpZYfabkxDRoJUM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1997 年期刊印本第 358 页的 Ruzsa 段落问因子数是否一致有界。印本宽度为平方根的 1−η 次幂，令 ε=η/2 给出双向等价的正参数范围与 n 的 1/2−ε 次幂。原文的 between 即使计入端点也只差至多两个因子，与 E886 的严格区间有界性等价。对 n 的任何有限初段，其计数都有限，故最终有界和对正整数 n 的一致有界也等价。固定基准以尺度一和自然数 atTop 表述同一命题。站内目标既可由 P 的证明给出肯定回答，也可由 ¬P 的证明给出否定回答，完整覆盖题问。第 356 页已有结果只覆盖四次方根尺度。同页后续编号问题 1 的绝对上界先于尺度选择，问题 2 询问阶乘因子差渐近，均有独立验收对象。",
+  "source_digest": "7a60e041ca7566f6603150f18e849959d8eb072c8c1e3c93dd83e356d0043865",
+  "target_id": "proposition"
+}
