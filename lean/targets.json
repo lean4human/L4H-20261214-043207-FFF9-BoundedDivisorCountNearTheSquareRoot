@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "0f736b37ae5c4061ba4b92a7d6d50d787ee64c8a18f9cb00b69727c61b46316c",
-      "source": {
-        "revision": "19b0ef652925642f1f97015854fda8159996de04",
-        "path": "README.md",
-        "sha256": "7a60e041ca7566f6603150f18e849959d8eb072c8c1e3c93dd83e356d0043865",
-        "authors": [
-          "Imre Ruzsa"
-        ],
-        "locator": "Section 4, printed page 358 (PDF page 6), the paragraph attributing the divisor-count question to Imre Ruzsa, immediately before the two numbered questions.",
-        "prior_credit": "Paul Erdős recalled the question as Imre Ruzsa's in the 1997 paper with Moshe Rosenfeld. Erdős and Rosenfeld established a bound for each fixed multiple of the fourth-root scale. The Formal Conjectures authors supplied the benchmark formulation of the question."
-      },
       "reading": {
         "en": {
           "statement": "For each $\\varepsilon>0$, do there exist natural numbers $K$ and $N$, both allowed to depend on $\\varepsilon$, such that for every $n\\ge N$, at most $K$ positive divisors of $n$ lie in the following open interval?\n\n$$\\bigl(\\sqrt n,\\ \\sqrt n+n^{1/2-\\varepsilon}\\bigr)$$",
@@ -35,7 +23,43 @@
           "title": "Erdős 第 886 题 · 平方根附近的因子数",
           "value": "形式化明确了因子数上界和起始阈值对指数参数的依赖，也固定了四次方根尺度及更宽区间内待判定的有界性。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "ε=0 被假设排除。两端为严格比较，计数上界与起始阈值允许取等。原文端点是否计入至多造成每个 n 的常数二差异。",
+        "correspondence": {
+          "conclusion": "断言每个正实数 ε 都容许一个足够大的起始阈值及统一的自然数上界。其否定要求一个固定 ε 在任意尾段出现超过任意给定上界的实际计数。",
+          "correspondence": "印本参数 η 取为 2ε 时，印本宽度是 n 的二分之一减 ε 次幂。E886 索引给出开区间与依赖参数的有界性。固定 Formal Conjectures 的尺度系数置一并展开自然数 atTop 后得到冻结目标。",
+          "definitions": "自然数因子集经两个严格实数比较筛选，对剩余因子取基数。实数的二分之一次幂和根号表示相同的正平方根。",
+          "hypotheses": "ε 为任意正实数，n 为任意充分大的正整数。目标写成自然数尾段 N≤n，必要时把 N 提到至少一。K 与 N 选在 n 之前。",
+          "reviewer": "site-review-3huA7-696lPMkVuZS9XwNNKt0IPqdpZYfabkxDRoJUM",
+          "scope": "审核对象是 Ruzsa 的 E886，全体正参数均进入命题。期刊的四次方根尺度上界和四因子构造只解决相应范围。相邻 E887 的绝对常数及阶乘因子差各是独立问题。",
+          "source_statement": "期刊印本为 Acta Arithmetica 79 卷第 4 期（1997 年），第 358 页第 4 节，在两个编号问题前转述 Imre Ruzsa 的平方根附近因子数有界性问题。"
+        },
+        "dependencies": "Mathlib 提供 Nat.divisors、有限集计数和实数幂。引用的固定外部陈述用于数学对照。外部特例和条件归约不作为冻结命题的假设。",
+        "domains": "ε 和端点比较在实数中，K、N、n 与 d 在自然数中。尾段阈值可以确保 n 为正，Nat.divisors 在正整数输入上已经排除零因子。",
+        "evidence": {
+          "audit_sha256": "ee52fe5700b89b350197862d8e5c3496e7fb969eab2275ff3abc5574e67d1e56",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7e5a231d1f23b0bc585b0349af9213890e00de66defec08d9aed674b63dafac1"
+        },
+        "nonvacuity": "任何阈值后都有正整数。取 ε 为四分之一时，任意大的相邻正整数乘积都有位于开区间内的较大因子。",
+        "preparer": "site-publication-19b0ef652925642f1f97015854fda8159996de04",
+        "reviewer": "site-review-3huA7-696lPMkVuZS9XwNNKt0IPqdpZYfabkxDRoJUM",
+        "source_sha256": "7a60e041ca7566f6603150f18e849959d8eb072c8c1e3c93dd83e356d0043865",
+        "target_digest": "0f736b37ae5c4061ba4b92a7d6d50d787ee64c8a18f9cb00b69727c61b46316c"
+      },
+      "source": {
+        "authors": [
+          "Imre Ruzsa"
+        ],
+        "locator": "Section 4, printed page 358 (PDF page 6), the paragraph attributing the divisor-count question to Imre Ruzsa, immediately before the two numbered questions.",
+        "path": "README.md",
+        "prior_credit": "Paul Erdős recalled the question as Imre Ruzsa's in the 1997 paper with Moshe Rosenfeld. Erdős and Rosenfeld established a bound for each fixed multiple of the fourth-root scale. The Formal Conjectures authors supplied the benchmark formulation of the question.",
+        "revision": "19b0ef652925642f1f97015854fda8159996de04",
+        "sha256": "7a60e041ca7566f6603150f18e849959d8eb072c8c1e3c93dd83e356d0043865"
+      },
+      "state": "ready",
+      "target_digest": "0f736b37ae5c4061ba4b92a7d6d50d787ee64c8a18f9cb00b69727c61b46316c"
     }
   }
 }
